@@ -1,0 +1,27 @@
+apiVersion: batch/v1
+kind: CronJob
+metadata:
+  name: cats-vs-dogs-maintenance
+spec:
+  schedule: "*/5 * * * *"
+  concurrencyPolicy: Forbid
+  successfulJobsHistoryLimit: 3
+  failedJobsHistoryLimit: 1
+  jobTemplate:
+    spec:
+      backoffLimit: 2
+      template:
+        spec:
+          restartPolicy: Never
+          containers:
+            - name: maintenance-check
+              image: cats-vs-dogs:2.0.0
+              imagePullPolicy: IfNotPresent
+              command: ["python", "-c"]
+              args:
+                - |
+                  import urllib.request
+                  url = "http://cats-vs-dogs/healthz"
+                  response = urllib.request.urlopen(url, timeout=10)
+                  print("Scheduled maintenance check:", response.status)
+                  print("Application:", response.read().decode())

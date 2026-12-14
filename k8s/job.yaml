@@ -1,0 +1,21 @@
+apiVersion: batch/v1
+kind: Job
+metadata:
+  name: cats-vs-dogs-initial-check
+spec:
+  backoffLimit: 2
+  template:
+    spec:
+      restartPolicy: Never
+      containers:
+        - name: health-check
+          image: cats-vs-dogs:2.0.0
+          imagePullPolicy: IfNotPresent
+          command: ["python", "-c"]
+          args:
+            - |
+              import urllib.request
+              url = "http://cats-vs-dogs/healthz"
+              response = urllib.request.urlopen(url, timeout=10)
+              print("Application health check:", response.status)
+              print("Response:", response.read().decode())

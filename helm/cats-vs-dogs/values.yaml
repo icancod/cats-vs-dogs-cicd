@@ -1,0 +1,27 @@
+replicaCount: 2
+
+image:
+  repository: cats-vs-dogs
+  tag: "2.0.0"
+  pullPolicy: IfNotPresent
+
+service:
+  type: ClusterIP
+  port: 80
+  targetPort: 8080
+
+config:
+  title: "Cats vs Dogs - Helm Upgrade Demo"
+  themeColor: "#6c5ce7"
+  appVersion: "2.0.0"
+  voteOptions: "cats:🐱:Cats,dogs:🐶:Dogs"
+
+existingSecret: cats-vs-dogs-db-secret
+
+resources:
+  requests:
+    cpu: 100m
+    memory: 64Mi
+  limits:
+    cpu: 500m
+    memory: 256Mi

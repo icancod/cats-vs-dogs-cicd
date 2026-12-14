@@ -1,0 +1,9 @@
+apiVersion: v1
+kind: ConfigMap
+metadata:
+  name: cats-vs-dogs-config
+data:
+  TITLE: "Cats vs Dogs - Kubernetes Edition"
+  THEME_COLOR: "#6c5ce7"
+  APP_VERSION: "2.0.0"
+  VOTE_OPTIONS: "cats:🐱:Cats,dogs:🐶:Dogs"
